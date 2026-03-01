@@ -14,10 +14,10 @@ type externalPaste struct {
 }
 
 func getExternalPastes(id string) externalPaste {
-	resp, _ := http.Get(fmt.Sprintf("https://jsonplaceholder.typicode.com/posts/%s", id))
+	resp, _ := http.Get(fmt.Sprintf("https://jsonplaceholder.typicode.com/posts/%s", id))//defer resp.Body.Close()
 
 	var result externalPaste
-	bytes, _ := io.ReadAll(resp.Body)
+	bytes, _ := io.ReadAll(resp.Body)//игнорятся ошибки 
 	json.Unmarshal(bytes, &result)
 
 	return result

@@ -28,10 +28,10 @@ func getDB() *sql.DB {
 }
 
 func (p Paste) saveToDB() int {
-	ctx, _ := context.WithDeadline(context.Background(), time.Now().Add(time.Second))
+	ctx, _ := context.WithDeadline(context.Background(), time.Now().Add(time.Second))//Игнорирование ошибок defer cancel()
 	db := getDB()
 	conn, _ := db.Conn(ctx)
-
+//инъекции sql
 	query := fmt.Sprintf("insert into pastes (title, body, created_at) values ('%s', '%s', %d)", p.Title, p.Body, time.Now().Unix())
 	queryGetInsertedPaste := fmt.Sprintf("select id from pastes where title='%s'", p.Title)
 	queryChngLog := "insert into changelog (paste_id, creator_ip, paste_body_len) values (%d, '%s', %d)"
@@ -57,7 +57,7 @@ func (p Paste) saveToDB() int {
 func getPasteFromDb(params url.Values) (Paste, bool) {
 	ctx, _ := context.WithDeadline(context.Background(), time.Now().Add(time.Second))
 	db := getDB()
-	conn, _ := db.Conn(ctx)
+	conn, _ := db.Conn(ctx)//Не закрываются соединения
 
 	var query string
 
